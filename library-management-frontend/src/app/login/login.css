@@ -1,0 +1,421 @@
+
+/* =========================================
+   SISTEMA DE DISEÑO - LOGIN
+   Library Management System
+========================================= */
+
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  color: #1e293b;
+  box-sizing: border-box;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   CONTENEDOR GENERAL
+========================================= */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 5%;
+  background: #111827;
+}
+
+/* =========================================
+   IDENTIDAD DE LA APLICACIÓN
+========================================= */
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  color: #f1f5f9;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.login-brand img {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+}
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
+
+.login-content {
+  width: 100%;
+  max-width: 1180px;
+  min-height: 570px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: stretch;
+  background: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   ILUSTRACIÓN
+========================================= */
+
+.login-illustration {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 570px;
+  padding: 42px;
+  overflow: hidden;
+  background: #1e293b;
+}
+
+.login-illustration > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.login-illustration::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(17, 24, 39, 0.94) 0%,
+    rgba(17, 24, 39, 0.48) 42%,
+    rgba(17, 24, 39, 0.05) 100%
+  );
+}
+
+.illustration-text {
+  position: relative;
+  z-index: 1;
+  max-width: 440px;
+  color: #f1f5f9;
+}
+
+.illustration-text h2 {
+  margin: 0 0 12px;
+  font-size: 29px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.illustration-text p {
+  margin: 0;
+  max-width: 390px;
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   SECCIÓN DEL FORMULARIO
+========================================= */
+
+.login-form-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 55px 48px;
+  background: #f8fafc;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 390px;
+}
+
+/* =========================================
+   TÍTULOS
+========================================= */
+
+.login-card h1 {
+  margin: 0 0 9px;
+  color: #111827;
+  font-size: 29px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.login-subtitle {
+  margin: 0 0 34px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* =========================================
+   ETIQUETAS
+========================================= */
+
+.login-card label {
+  margin-bottom: 8px;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+/* =========================================
+   CAMPOS DE ENTRADA
+========================================= */
+
+.login-card input {
+  width: 100%;
+  height: 46px;
+  margin: 0 0 22px;
+  padding: 0 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 14px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.login-card input::placeholder {
+  color: #94a3b8;
+}
+
+.login-card input:hover {
+  border-color: #94a3b8;
+}
+
+.login-card input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.13);
+  background: #ffffff;
+}
+
+/* =========================================
+   MENSAJES DE VALIDACIÓN
+========================================= */
+
+.login-card small {
+  margin-top: -15px;
+  margin-bottom: 17px;
+  color: #dc2626;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   BOTÓN PRINCIPAL
+========================================= */
+
+.login-card button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 5px;
+  padding: 0 18px;
+  border: 1px solid #3b82f6;
+  border-radius: 8px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
+}
+
+.login-card button:hover:not(:disabled) {
+  border-color: #2563eb;
+  background: #2563eb;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+.login-card button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.login-card button:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.3);
+  outline-offset: 3px;
+}
+
+.login-card button:disabled {
+  border-color: #cbd5e1;
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   ERROR DE AUTENTICACIÓN
+========================================= */
+
+.login-error {
+  margin: 20px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* =========================================
+   RESPONSIVE - TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+  .login-page {
+    padding: 24px 4%;
+  }
+
+  .login-content {
+    max-width: 720px;
+    grid-template-columns: 1fr;
+  }
+
+  .login-illustration {
+    min-height: 300px;
+    padding: 30px;
+  }
+
+  .illustration-text h2 {
+    font-size: 25px;
+  }
+
+  .login-form-section {
+    padding: 45px 35px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MÓVILES
+========================================= */
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 18px 15px;
+  }
+
+  .login-brand {
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .login-brand img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .login-content {
+    margin: 28px auto;
+    border-radius: 14px;
+  }
+
+  .login-illustration {
+    min-height: 220px;
+    padding: 23px;
+  }
+
+  .illustration-text h2 {
+    font-size: 21px;
+  }
+
+  .illustration-text p {
+    font-size: 13px;
+  }
+
+  .login-form-section {
+    padding: 35px 23px;
+  }
+
+  .login-card h1 {
+    font-size: 25px;
+  }
+
+  .login-subtitle {
+    margin-bottom: 27px;
+  }
+}
+
+/* =========================================
+   REGISTRO DE USUARIOS
+========================================= */
+
+.register-link {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.register-link p {
+  margin-bottom: 10px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.secondary-button {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #3b82f6;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.secondary-button:hover {
+  background-color: #eff6ff;
+}
+
+.register-success {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #dcfce7;
+  color: #166534;
+  font-size: 14px;
+  text-align: center;
+}

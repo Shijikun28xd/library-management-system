@@ -1,0 +1,212 @@
+<div class="login-page">
+
+  <header class="login-brand">
+    <img
+      src="assets/images/logo.jpg"
+      alt="Logotipo de Library Management System"
+    >
+    <span>Library Management System</span>
+  </header>
+
+  <main class="login-content">
+
+    <section
+      class="login-illustration"
+      aria-label="Presentación de la biblioteca"
+    >
+      <img
+        src="assets/images/login-illustration.jpg"
+        alt="Interior de una biblioteca"
+      >
+
+      <div class="illustration-text">
+        <h2>Tu biblioteca, organizada.</h2>
+        <p>
+          Gestiona libros, usuarios y préstamos desde un solo lugar.
+        </p>
+      </div>
+    </section>
+
+    <section class="login-form-section">
+
+      <div class="login-card">
+
+        @if (currentView() === 'login') {
+
+          <h1>Bienvenido</h1>
+
+          <p class="login-subtitle">
+            Inicia sesión para continuar
+          </p>
+
+          <form
+            [formGroup]="loginForm"
+            (ngSubmit)="login()"
+          >
+
+            <label for="email">Correo electrónico</label>
+
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="nombre@ejemplo.com"
+              autocomplete="username"
+              required
+            >
+
+            @if (loginForm.controls.email.invalid && loginForm.controls.email.touched) {
+              <small>Ingresa un correo electrónico válido.</small>
+            }
+
+            <label for="password">Contraseña</label>
+
+            <input
+              id="password"
+              type="password"
+              formControlName="password"
+              placeholder="Ingresa tu contraseña"
+              autocomplete="current-password"
+              required
+            >
+
+            @if (loginForm.controls.password.invalid && loginForm.controls.password.touched) {
+              <small>La contraseña es obligatoria.</small>
+            }
+
+            <button type="submit">
+              Iniciar sesión
+            </button>
+
+          </form>
+
+          @if (loginError()) {
+            <p class="login-error" role="alert">
+              {{ loginError() }}
+            </p>
+          }
+
+          <div class="register-link">
+            <p>¿No tienes una cuenta?</p>
+
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="openRegister()"
+            >
+              Crear cuenta
+            </button>
+          </div>
+
+        } @else {
+
+          <h1>Crear cuenta</h1>
+
+          <p class="login-subtitle">
+            Regístrate para acceder a la biblioteca
+          </p>
+
+          <form
+            [formGroup]="registerForm"
+            (ngSubmit)="register()"
+          >
+
+            <label for="register-name">Nombre</label>
+
+            <input
+              id="register-name"
+              type="text"
+              formControlName="name"
+              placeholder="Tu nombre"
+              autocomplete="given-name"
+              required
+            >
+
+            @if (registerForm.controls.name.invalid && registerForm.controls.name.touched) {
+              <small>El nombre debe tener entre 2 y 50 caracteres.</small>
+            }
+
+            <label for="register-lastname">Apellido</label>
+
+            <input
+              id="register-lastname"
+              type="text"
+              formControlName="lastname"
+              placeholder="Tu apellido"
+              autocomplete="family-name"
+              required
+            >
+
+            @if (registerForm.controls.lastname.invalid && registerForm.controls.lastname.touched) {
+              <small>El apellido debe tener entre 2 y 50 caracteres.</small>
+            }
+
+            <label for="register-email">Correo electrónico</label>
+
+            <input
+              id="register-email"
+              type="email"
+              formControlName="email"
+              placeholder="nombre@ejemplo.com"
+              autocomplete="email"
+              required
+            >
+
+            @if (registerForm.controls.email.invalid && registerForm.controls.email.touched) {
+              <small>Ingresa un correo electrónico válido.</small>
+            }
+
+            <label for="register-password">Contraseña</label>
+
+            <input
+              id="register-password"
+              type="password"
+              formControlName="password"
+              placeholder="Mínimo 8 caracteres"
+              autocomplete="new-password"
+              required
+            >
+
+            @if (registerForm.controls.password.invalid && registerForm.controls.password.touched) {
+              <small>La contraseña debe tener entre 8 y 25 caracteres.</small>
+            }
+
+            <button type="submit">
+              Registrarme
+            </button>
+
+          </form>
+
+          @if (registerError()) {
+            <p class="login-error" role="alert">
+              {{ registerError() }}
+            </p>
+          }
+
+          @if (registerMessage()) {
+            <p class="register-success" role="status">
+              {{ registerMessage() }}
+            </p>
+          }
+
+          <div class="register-link">
+            <p>¿Ya tienes una cuenta?</p>
+
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="openLogin()"
+            >
+              Volver al inicio de sesión
+            </button>
+          </div>
+
+        }
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

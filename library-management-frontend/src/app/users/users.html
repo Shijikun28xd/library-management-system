@@ -1,0 +1,674 @@
+<div class="search-container">
+
+  <!-- =====================================
+       MENÚ PRINCIPAL DE USUARIOS
+  ====================================== -->
+
+  @if (currentView() === 'menu') {
+
+    <div class="module-header">
+      <h2>Gestión de usuarios</h2>
+      <p>Administra las cuentas, consulta usuarios y gestiona sus permisos.</p>
+    </div>
+
+    <div class="user-menu">
+
+      @if (isStaff()) {
+        <button class="user-menu-card" (click)="openView('consult')">
+          <span class="user-menu-icon">⌕</span>
+          <span class="user-menu-title">Consultar usuarios</span>
+          <span class="user-menu-description">
+            Consulta el listado y busca usuarios por diferentes parámetros.
+          </span>
+        </button>
+
+        <button class="user-menu-card" (click)="openView('create')">
+          <span class="user-menu-icon">＋</span>
+          <span class="user-menu-title">Crear usuario</span>
+          <span class="user-menu-description">
+            Registra nuevos usuarios de la biblioteca.
+          </span>
+        </button>
+      }
+
+      @if (isAdminMaster()) {
+        <button class="user-menu-card" (click)="openView('create-admin')">
+          <span class="user-menu-icon">♙</span>
+          <span class="user-menu-title">Crear usuario administrativo</span>
+          <span class="user-menu-description">
+            Crea cuentas de administradores y empleados.
+          </span>
+        </button>
+      }
+
+      @if (canManageUsers()) {
+        <button class="user-menu-card" (click)="openView('edit')">
+          <span class="user-menu-icon">✎</span>
+          <span class="user-menu-title">Modificar usuarios</span>
+          <span class="user-menu-description">
+            Actualiza datos, roles y estados de las cuentas.
+          </span>
+        </button>
+      }
+
+      @if (canEditOwnProfile()) {
+        <button class="user-menu-card" (click)="openView('my-profile')">
+          <span class="user-menu-icon">♙</span>
+          <span class="user-menu-title">Modificar mi perfil</span>
+          <span class="user-menu-description">
+            Actualiza tus datos personales y contraseña.
+          </span>
+        </button>
+      }
+
+      <button class="user-menu-card secondary-card" (click)="goToMain()">
+        <span class="user-menu-icon">←</span>
+        <span class="user-menu-title">Volver al menú principal</span>
+        <span class="user-menu-description">
+          Regresa a la pantalla principal de la aplicación.
+        </span>
+      </button>
+
+    </div>
+  }
+
+
+  <!-- =====================================
+       CREAR USUARIO NORMAL
+  ====================================== -->
+
+  @if (currentView() === 'create' && isStaff()) {
+
+    <h2>Crear usuario</h2>
+
+    <div class="action-buttons">
+      <button (click)="goToMenu()">
+        Volver
+      </button>
+    </div>
+
+    <form #createUserForm>
+
+      <label>Nombre</label>
+      <input
+        type="text"
+        #newName
+        minlength="2"
+        maxlength="50"
+        required
+        placeholder="Nombre"
+      >
+
+      <label>Apellido</label>
+      <input
+        type="text"
+        #newLastname
+        minlength="2"
+        maxlength="50"
+        required
+        placeholder="Apellido"
+      >
+
+      <label>Correo electrónico</label>
+      <input
+        type="email"
+        #newEmail
+        required
+        placeholder="Correo electrónico"
+      >
+
+      <label>Contraseña</label>
+      <input
+        type="password"
+        #newPassword
+        minlength="8"
+        maxlength="25"
+        required
+        placeholder="Contraseña"
+      >
+
+      <button
+        type="button"
+        [disabled]="loading()"
+        (click)="createUser(
+          newName.value,
+          newLastname.value,
+          newEmail.value,
+          newPassword.value
+        )"
+      >
+        Crear usuario
+      </button>
+
+    </form>
+
+    @if (successMessage()) {
+      <p class="success-message">{{ successMessage() }}</p>
+    }
+
+    @if (formErrorMessage()) {
+      <p class="error-message">{{ formErrorMessage() }}</p>
+    }
+
+  }
+
+
+  <!-- =====================================
+       CREAR USUARIO ADMINISTRATIVO
+       EXCLUSIVO DE ADMIN_MASTER
+  ====================================== -->
+
+  @if (currentView() === 'create-admin' && isAdminMaster()) {
+
+    <h2>Crear usuario administrativo</h2>
+
+    <div class="action-buttons">
+      <button (click)="goToMenu()">
+        Volver
+      </button>
+    </div>
+
+    <form>
+
+      <label>Nombre</label>
+      <input
+        type="text"
+        #adminName
+        minlength="2"
+        maxlength="50"
+        required
+        placeholder="Nombre"
+      >
+
+      <label>Apellido</label>
+      <input
+        type="text"
+        #adminLastname
+        minlength="2"
+        maxlength="50"
+        required
+        placeholder="Apellido"
+      >
+
+      <label>Correo electrónico</label>
+      <input
+        type="email"
+        #adminEmail
+        required
+        placeholder="Correo electrónico"
+      >
+
+      <label>Contraseña</label>
+      <input
+        type="password"
+        #adminPassword
+        minlength="8"
+        maxlength="25"
+        required
+        placeholder="Contraseña"
+      >
+
+      <label>Rol</label>
+      <select #adminRole required>
+        <option value="">Seleccionar rol</option>
+        <option value="EMPLOYEE">EMPLOYEE</option>
+        <option value="ADMIN">ADMIN</option>
+      </select>
+
+      <button
+        type="button"
+        [disabled]="loading()"
+        (click)="createAdministrativeUser(
+          adminName.value,
+          adminLastname.value,
+          adminEmail.value,
+          adminPassword.value,
+          adminRole.value
+        )"
+      >
+        Crear usuario administrativo
+      </button>
+
+    </form>
+
+    @if (successMessage()) {
+      <p class="success-message">{{ successMessage() }}</p>
+    }
+
+    @if (formErrorMessage()) {
+      <p class="error-message">{{ formErrorMessage() }}</p>
+    }
+
+  }
+
+
+  <!-- =====================================
+       CONSULTAR USUARIOS
+  ====================================== -->
+
+  @if (currentView() === 'consult' && isStaff()) {
+
+    <h2>Consultar usuarios</h2>
+
+    <div class="action-buttons">
+
+      <button (click)="goToMenu()">
+        Volver
+      </button>
+
+      <button (click)="loadUsers()">
+        Consultar todos
+      </button>
+
+      <button
+        (click)="showParameterSearch.set(!showParameterSearch())"
+      >
+        Consultar por parámetros
+      </button>
+
+    </div>
+
+    @if (showParameterSearch()) {
+
+      <div class="search-panel">
+
+        <h3>Buscar por ID</h3>
+
+        <div class="filter-field">
+
+          <input
+            type="number"
+            placeholder="ID del usuario"
+            #userIdInput
+          >
+
+          <button
+            (click)="searchUserById(
+              userIdInput.value === '' ? null : +userIdInput.value
+            )"
+          >
+            Buscar
+          </button>
+
+        </div>
+
+        <h3>Filtrar por rol</h3>
+
+        <div class="filter-field">
+
+          <select #roleInput>
+            <option value="">Seleccionar rol</option>
+            <option value="USER">USER</option>
+            <option value="EMPLOYEE">EMPLOYEE</option>
+            <option value="ADMIN">ADMIN</option>
+            <option value="ADMIN_MASTER">ADMIN_MASTER</option>
+          </select>
+
+          <button (click)="searchUsersByRole(roleInput.value)">
+            Filtrar
+          </button>
+
+        </div>
+
+        <h3>Filtrar por estado</h3>
+
+        <div class="filter-field">
+
+          <select #statusInput>
+            <option value="">Seleccionar estado</option>
+            <option value="true">Activos</option>
+            <option value="false">Inactivos</option>
+          </select>
+
+          <button (click)="searchUsersByStatus(statusInput.value)">
+            Filtrar
+          </button>
+
+        </div>
+
+        <button
+          (click)="
+            clearSearch();
+            userIdInput.value = '';
+            roleInput.value = '';
+            statusInput.value = ''
+          "
+        >
+          Limpiar
+        </button>
+
+      </div>
+    }
+
+    @if (searchValidationMessage()) {
+      <p class="validation-message">
+        {{ searchValidationMessage() }}
+      </p>
+    }
+
+    @if (httpErrorMessage()) {
+      <p class="error-message">
+        {{ httpErrorMessage() }}
+      </p>
+    }
+
+    @if (loading()) {
+      <p>Cargando usuarios...</p>
+    } @else if (searchError()) {
+      <p>{{ noResultsMessage() }}</p>
+    } @else if (selectedUser()) {
+
+      <h3>Resultado de búsqueda</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Correo electrónico</th>
+            <th>Rol</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>{{ selectedUser()!.id }}</td>
+            <td>{{ selectedUser()!.name }}</td>
+            <td>{{ selectedUser()!.lastname }}</td>
+            <td>{{ selectedUser()!.email }}</td>
+            <td>{{ selectedUser()!.role }}</td>
+            <td>
+              {{ selectedUser()!.active ? 'Activo' : 'Inactivo' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    } @else if (showAllUsers()) {
+
+      @if (users().length > 0) {
+
+        <h3>Resultados</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Correo electrónico</th>
+              <th>Rol</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (user of users(); track user.id) {
+              <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.lastname }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.role }}</td>
+                <td>
+                  {{ user.active ? 'Activo' : 'Inactivo' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+      } @else {
+        <p>{{ noResultsMessage() || 'No hay usuarios para mostrar.' }}</p>
+      }
+
+    }
+
+  }
+
+
+  <!-- =====================================
+       MODIFICAR USUARIO
+       ADMIN Y ADMIN_MASTER
+  ====================================== -->
+
+  @if (currentView() === 'edit' && canManageUsers()) {
+
+    <h2>Modificar usuarios</h2>
+
+    <div class="action-buttons">
+      <button (click)="goToMenu()">
+        Volver
+      </button>
+    </div>
+
+    <h3>Buscar usuario por ID</h3>
+
+    <div class="filter-field">
+
+      <input
+        type="number"
+        placeholder="ID del usuario"
+        #editUserId
+      >
+
+      <button
+        (click)="searchUserById(
+          editUserId.value === '' ? null : +editUserId.value
+        )"
+      >
+        Buscar
+      </button>
+
+    </div>
+
+    @if (searchValidationMessage()) {
+      <p class="validation-message">
+        {{ searchValidationMessage() }}
+      </p>
+    }
+
+    @if (httpErrorMessage()) {
+      <p class="error-message">
+        {{ httpErrorMessage() }}
+      </p>
+    }
+
+    @if (loading()) {
+      <p>Buscando usuario...</p>
+    }
+
+    @if (searchError()) {
+      <p>{{ noResultsMessage() }}</p>
+    }
+
+    @if (selectedUser(); as user) {
+
+      <!-- Proteger la cuenta ADMIN_MASTER. -->
+      @if (user.role === 'ADMIN_MASTER') {
+
+        <p class="error-message">
+          Esta cuenta ADMIN_MASTER está protegida y no puede modificarse.
+        </p>
+
+      } @else if (user.role === 'ADMIN' && !isAdminMaster()) {
+
+        <!-- ADMIN normal no puede modificar otros ADMIN. -->
+        <p class="error-message">
+          Solo ADMIN_MASTER puede modificar usuarios ADMIN.
+        </p>
+
+      } @else {
+
+        <div class="edit-user-form">
+
+          <h3>Modificar usuario #{{ user.id }}</h3>
+
+          <p>Deja vacío cualquier campo que no quieras modificar.</p>
+
+          <label>Nombre</label>
+          <input
+            type="text"
+            #editName
+            [value]="user.name"
+            minlength="2"
+            maxlength="50"
+          >
+
+          <label>Apellido</label>
+          <input
+            type="text"
+            #editLastname
+            [value]="user.lastname"
+            minlength="2"
+            maxlength="50"
+          >
+
+          <label>Correo electrónico</label>
+          <input
+            type="email"
+            #editEmail
+            [value]="user.email"
+          >
+
+          <label>Nueva contraseña</label>
+          <input
+            type="password"
+            #editPassword
+            minlength="8"
+            maxlength="25"
+            placeholder="Dejar vacío para conservar la actual"
+          >
+
+          <label>Rol</label>
+          <select #editRole>
+            <option value="">No modificar</option>
+            <option value="USER">USER</option>
+            <option value="EMPLOYEE">EMPLOYEE</option>
+
+            @if (isAdminMaster()) {
+              <option value="ADMIN">ADMIN</option>
+            }
+          </select>
+
+          <label>Estado del usuario</label>
+          <select #editActive>
+            <option value="">No modificar</option>
+            <option value="true">Activo</option>
+            <option value="false">Inactivo</option>
+          </select>
+
+          <button
+            [disabled]="loading()"
+            (click)="updateAdministrativeUser(
+              user.id,
+              editName.value,
+              editLastname.value,
+              editEmail.value,
+              editPassword.value,
+              editRole.value,
+              editActive.value
+            )"
+          >
+            Guardar modificaciones
+          </button>
+
+        </div>
+
+      }
+
+    }
+
+    @if (successMessage()) {
+      <p class="success-message">{{ successMessage() }}</p>
+    }
+
+    @if (formErrorMessage()) {
+      <p class="error-message">{{ formErrorMessage() }}</p>
+    }
+
+  }
+
+
+  <!-- =====================================
+       MODIFICAR PERFIL PROPIO
+       DISPONIBLE PARA TODOS LOS ROLES
+  ====================================== -->
+
+  @if (currentView() === 'my-profile' && canEditOwnProfile()) {
+
+    <h2>Modificar mi perfil</h2>
+
+    <div class="action-buttons">
+      <button (click)="goToMenu()">
+        Volver
+      </button>
+    </div>
+
+    <p>
+      Introduce únicamente los campos que deseas modificar.
+    </p>
+
+    <div class="edit-user-form">
+
+      <label>Nuevo nombre</label>
+      <input
+        type="text"
+        #myName
+        minlength="2"
+        maxlength="50"
+        placeholder="Dejar vacío para conservar el actual"
+      >
+
+      <label>Nuevo apellido</label>
+      <input
+        type="text"
+        #myLastname
+        minlength="2"
+        maxlength="50"
+        placeholder="Dejar vacío para conservar el actual"
+      >
+
+      <label>Nuevo correo electrónico</label>
+      <input
+        type="email"
+        #myEmail
+        placeholder="Dejar vacío para conservar el actual"
+      >
+
+      <label>Nueva contraseña</label>
+      <input
+        type="password"
+        #myPassword
+        minlength="8"
+        maxlength="25"
+        placeholder="Dejar vacío para conservar la actual"
+      >
+
+      <button
+        [disabled]="loading()"
+        (click)="updateMyProfile(
+          myName.value,
+          myLastname.value,
+          myEmail.value,
+          myPassword.value
+        )"
+      >
+        Guardar modificaciones
+      </button>
+
+    </div>
+
+    @if (successMessage()) {
+      <p class="success-message">{{ successMessage() }}</p>
+    }
+
+    @if (formErrorMessage()) {
+      <p class="error-message">{{ formErrorMessage() }}</p>
+    }
+
+  }
+
+</div>

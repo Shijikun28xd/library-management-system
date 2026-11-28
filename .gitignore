@@ -1,0 +1,36 @@
+
+# Dependencies
+**/node_modules/
+
+# Angular generated files
+**/dist/
+**/.angular/cache/
+**/coverage/
+
+# Java / Maven generated files
+**/target/
+**/bin/
+
+# IDE files
+**/.idea/
+**/.vscode/
+**/.settings/
+**/.classpath
+**/.project
+**/.factorypath
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/application-local.properties
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Previous frontend Git repository backup
+**/.git-backup-frontend/

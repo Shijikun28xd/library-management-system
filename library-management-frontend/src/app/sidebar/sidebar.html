@@ -1,0 +1,119 @@
+<aside class="sidebar">
+
+  <!-- Identidad de la aplicación -->
+  <header class="sidebar-header">
+    <img
+      src="assets/images/logo.jpg"
+      alt="Library Management System"
+      class="sidebar-logo"
+    >
+
+    <div class="brand-information">
+      <h2>Library System</h2>
+      <span>Management</span>
+    </div>
+  </header>
+
+  <!-- Navegación principal -->
+  <nav class="sidebar-nav" aria-label="Navegación principal">
+
+    <span class="nav-section-label">MENÚ PRINCIPAL</span>
+
+    <!-- Inicio -->
+    <button
+      type="button"
+      routerLink="/main"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m3 10 9-7 9 7"/>
+        <path d="M5 9v12h14V9"/>
+        <path d="M9 21v-7h6v7"/>
+      </svg>
+      <span>Inicio</span>
+    </button>
+
+    <!-- Libros -->
+    <button
+      type="button"
+      routerLink="/books"
+      routerLinkActive="active"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+        <path d="M8 7h8"/>
+        <path d="M8 11h8"/>
+      </svg>
+      <span>Libros</span>
+    </button>
+
+    <!-- Usuarios: disponible para todos los usuarios autenticados -->
+    @if (currentUser()) {
+      <button
+        type="button"
+        routerLink="/users"
+        routerLinkActive="active"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="10" cy="7" r="4"/>
+          <path d="M20 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Usuarios</span>
+      </button>
+    }
+
+    <!-- Préstamos -->
+    <button
+      type="button"
+      routerLink="/loans"
+      routerLinkActive="active"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 4h16v16H4z"/>
+        <path d="M8 8h8"/>
+        <path d="M8 12h8"/>
+        <path d="M8 16h5"/>
+      </svg>
+      <span>Préstamos</span>
+    </button>
+
+  </nav>
+
+  <!-- Usuario y cierre de sesión -->
+  <footer class="sidebar-footer">
+
+    @if (currentUser(); as user) {
+      <div class="sidebar-user">
+
+        <div class="user-avatar" aria-hidden="true">
+          {{ user.email.charAt(0).toUpperCase() }}
+        </div>
+
+        <div class="user-information">
+          <strong>{{ user.email }}</strong>
+          <span>{{ user.role }}</span>
+        </div>
+
+      </div>
+    }
+
+    <button
+      type="button"
+      class="logout-button"
+      (click)="logout()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 17l5-5-5-5"/>
+        <path d="M15 12H3"/>
+        <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+      </svg>
+      <span>Cerrar sesión</span>
+    </button>
+
+  </footer>
+
+</aside>

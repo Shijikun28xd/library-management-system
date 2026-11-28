@@ -1,0 +1,529 @@
+<div class="search-container">
+
+  <!-- Menú principal de operaciones del módulo de libros. -->
+  @if (currentView() === 'menu') {
+    <div class="module-header">
+      <h2>Gestión de libros</h2>
+      <p>Administra el catálogo de libros de la biblioteca.</p>
+    </div>
+
+    <div class="module-menu">
+
+      <button
+        type="button"
+        class="module-menu-card secondary-card"
+        (click)="goToMain()"
+      >
+        <span class="menu-card-icon">⌂</span>
+        <span class="menu-card-title">Volver al menú principal</span>
+        <span class="menu-card-description">
+          Regresar al panel principal de la biblioteca.
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="module-menu-card"
+        [disabled]="!canManageBooks()"
+        [title]="!canManageBooks() ? 'Necesitas permisos de EMPLOYEE, ADMIN o ADMIN_MASTER' : 'Crear un libro'"
+        (click)="openCreate()"
+      >
+        <span class="menu-card-icon">＋</span>
+        <span class="menu-card-title">Crear libro</span>
+        <span class="menu-card-description">
+          Registrar un nuevo libro en el catálogo.
+        </span>
+        @if (!canManageBooks()) {
+          <span class="permission-note">Requiere permisos</span>
+        }
+      </button>
+
+      <button
+        type="button"
+        class="module-menu-card"
+        (click)="openConsult()"
+      >
+        <span class="menu-card-icon">⌕</span>
+        <span class="menu-card-title">Consultar libros</span>
+        <span class="menu-card-description">
+          Buscar libros y consultar su información.
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="module-menu-card"
+        [disabled]="!canManageBooks()"
+        [title]="!canManageBooks() ? 'Necesitas permisos de EMPLOYEE, ADMIN o ADMIN_MASTER' : 'Modificar un libro'"
+        (click)="openEdit()"
+      >
+        <span class="menu-card-icon">✎</span>
+        <span class="menu-card-title">Modificar libro</span>
+        <span class="menu-card-description">
+          Actualizar los datos de un libro registrado.
+        </span>
+        @if (!canManageBooks()) {
+          <span class="permission-note">Requiere permisos</span>
+        }
+      </button>
+
+    </div>
+  }
+
+  <!-- Formulario para registrar un libro nuevo. -->
+  @if (currentView() === 'create') {
+    <h2>Registrar nuevo libro</h2>
+
+    <div class="action-buttons">
+      <button type="button" (click)="goToMain()">
+        Volver al menú principal
+      </button>
+
+      <button type="button" (click)="goToBooksMenu()">
+        Volver a Libros
+      </button>
+
+      <button type="button" (click)="clearCreateForm()">
+        Limpiar resultados
+      </button>
+    </div>
+
+    <form
+      #bookForm="ngForm"
+      (ngSubmit)="createBook()"
+      ngNativeValidate
+    >
+      <label>Título</label>
+      <input
+        type="text"
+        name="title"
+        [(ngModel)]="newBook.title"
+        required
+        maxlength="200"
+        pattern=".*\S.*"
+      >
+
+      <label>ISBN</label>
+      <input
+        type="text"
+        name="isbn"
+        [(ngModel)]="newBook.isbn"
+        required
+        minlength="13"
+        maxlength="13"
+        pattern="[0-9]{13}"
+      >
+
+      <label>Fecha de publicación</label>
+      <input
+        type="date"
+        name="publicationDate"
+        [(ngModel)]="newBook.publicationDate"
+        required
+        min="1450-01-01"
+        [max]="maxPublicationDate"
+      >
+
+      <label>Idioma</label>
+      <select
+        name="language"
+        [(ngModel)]="newBook.language"
+        required
+      >
+        <option value="">Selecciona un idioma</option>
+        <option value="ENGLISH">Inglés</option>
+        <option value="SPANISH">Español</option>
+        <option value="FRENCH">Francés</option>
+      </select>
+
+      <label>Número de páginas</label>
+      <input
+        type="number"
+        name="pages"
+        [(ngModel)]="newBook.pages"
+        min="1"
+        max="2147483647"
+        step="1"
+        required
+      >
+
+      <label>Total de copias</label>
+      <input
+        type="number"
+        name="totalCopies"
+        [(ngModel)]="newBook.totalCopies"
+        min="0"
+        max="2147483647"
+        step="1"
+        required
+      >
+
+      <button
+        type="submit"
+        [disabled]="bookForm.invalid || !canManageBooks()"
+        [title]="!canManageBooks() ? 'No tienes permisos para crear libros' : ''"
+      >
+        Guardar libro
+      </button>
+    </form>
+
+    @if (createSuccessMessage()) {
+      <p>{{ createSuccessMessage() }}</p>
+    }
+
+    @if (createErrorMessage()) {
+      <p class="error-message">{{ createErrorMessage() }}</p>
+    }
+  }
+
+  <!-- Pantalla de consulta de libros. -->
+  @if (currentView() === 'consult') {
+    <h2>Consultar libros</h2>
+
+    <div class="action-buttons">
+      <button type="button" (click)="goToMain()">
+        Volver al menú principal
+      </button>
+
+      <button type="button" (click)="goToBooksMenu()">
+        Volver a Libros
+      </button>
+
+      <button type="button" (click)="clearConsultResults()">
+        Limpiar resultados
+      </button>
+
+      <button type="button" (click)="loadAllBooks()">
+        Consultar todos
+      </button>
+    </div>
+
+    <h3>Consultar por filtros</h3>
+
+    <select #filterToAdd>
+      <option value="">Selecciona un filtro</option>
+
+      @for (filter of filterOptions; track filter.value) {
+        @if (!selectedFilters().includes(filter.value)) {
+          <option [value]="filter.value">
+            {{ filter.label }}
+          </option>
+        }
+      }
+    </select>
+
+    <button
+      type="button"
+      (click)="
+        filterToAdd.value &&
+        selectedFilters.update(filters => [...filters, filterToAdd.value])
+      "
+    >
+      Agregar filtro
+    </button>
+
+    @if (selectedFilters().includes('title')) {
+      <div class="filter-field">
+        <input
+          type="text"
+          [(ngModel)]="titleFilter"
+          placeholder="Título del libro"
+        >
+
+        <button type="button" (click)="removeFilter('title')">
+          Quitar
+        </button>
+      </div>
+    }
+
+    @if (selectedFilters().includes('language')) {
+      <div class="filter-field">
+        <select [(ngModel)]="languageFilter">
+          <option value="">Selecciona un idioma</option>
+          <option value="ENGLISH">Inglés</option>
+          <option value="SPANISH">Español</option>
+          <option value="FRENCH">Francés</option>
+        </select>
+
+        <button type="button" (click)="removeFilter('language')">
+          Quitar
+        </button>
+      </div>
+    }
+
+    @if (selectedFilters().includes('isbn')) {
+      <div class="filter-field">
+        <input
+          type="text"
+          [(ngModel)]="isbnFilter"
+          placeholder="ISBN"
+        >
+
+        <button type="button" (click)="removeFilter('isbn')">
+          Quitar
+        </button>
+      </div>
+    }
+
+    @if (selectedFilters().includes('id')) {
+      <div class="filter-field">
+        <input
+          type="number"
+          [(ngModel)]="bookIdFilter"
+          placeholder="ID del libro"
+          min="1"
+        >
+
+        <button type="button" (click)="removeFilter('id')">
+          Quitar
+        </button>
+      </div>
+    }
+
+    <button type="button" (click)="searchBooks()">
+      Buscar
+    </button>
+
+    @if (searchValidationMessage()) {
+      <p class="validation-message">
+        {{ searchValidationMessage() }}
+      </p>
+    }
+
+    @if (httpErrorMessage()) {
+      <p class="error-message">
+        {{ httpErrorMessage() }}
+      </p>
+    }
+
+    @if (invalidId()) {
+      <p>ID inválido. Ingresa un número mayor que 0.</p>
+    }
+
+    @if (searchError()) {
+      <div class="empty-state">
+        <img
+          src="assets/images/empty-books.jpg"
+          alt="No se encontró el libro solicitado"
+        >
+        <h3>No se encontró el libro</h3>
+        <p>Comprueba el ID e intenta nuevamente.</p>
+      </div>
+    }
+
+    @if (deleteSuccessMessage()) {
+      <p>{{ deleteSuccessMessage() }}</p>
+    }
+
+    @if (deleteErrorMessage()) {
+      <p class="error-message">{{ deleteErrorMessage() }}</p>
+    }
+
+    <!-- Resultado de la consulta individual. -->
+    @if (selectedBook(); as book) {
+      <div class="book-card">
+        <h3>{{ book.title }}</h3>
+        <p><strong>ID:</strong> {{ book.id }}</p>
+        <p>ISBN: {{ book.isbn }}</p>
+        <p>Idioma: {{ book.language }}</p>
+        <p>Páginas: {{ book.pages }}</p>
+        <p>Copias disponibles: {{ book.availableCopies }}</p>
+
+        <button
+          type="button"
+          class="delete-action"
+          (click)="deleteBook(book)"
+          [disabled]="!canManageBooks() || deletingBookId() !== null"
+          [title]="!canManageBooks() ? 'No tienes permisos para eliminar libros' : ''"
+        >
+          {{ deletingBookId() === book.id ? 'Eliminando...' : 'Eliminar' }}
+        </button>
+
+        @if (!canManageBooks()) {
+          <span class="permission-note">Requiere permisos</span>
+        }
+      </div>
+    }
+
+    <!-- Resultados de la consulta general o por filtros. -->
+    @if (showAllBooks()) {
+
+      @if (noTitleResults()) {
+        <div class="empty-state">
+          <img
+            src="assets/images/empty-books.jpg"
+            alt="No hay libros disponibles para mostrar"
+          >
+          <h3>No se encontraron resultados</h3>
+          <p>No hay libros que coincidan con la consulta.</p>
+        </div>
+      }
+
+      @for (book of books; track book.id) {
+        <div class="book-card">
+          <h3>{{ book.title }}</h3>
+          <p><strong>ID:</strong> {{ book.id }}</p>
+          <p>ISBN: {{ book.isbn }}</p>
+          <p>Idioma: {{ book.language }}</p>
+          <p>Páginas: {{ book.pages }}</p>
+          <p>Copias disponibles: {{ book.availableCopies }}</p>
+          <p>Total de copias: {{ book.totalCopies }}</p>
+
+          <button
+            type="button"
+            class="delete-action"
+            (click)="deleteBook(book)"
+            [disabled]="!canManageBooks() || deletingBookId() !== null"
+            [title]="!canManageBooks() ? 'No tienes permisos para eliminar libros' : ''"
+          >
+            {{ deletingBookId() === book.id ? 'Eliminando...' : 'Eliminar' }}
+          </button>
+
+          @if (!canManageBooks()) {
+            <span class="permission-note">Requiere permisos</span>
+          }
+        </div>
+      }
+    }
+  }
+
+  <!-- Pantalla para buscar y modificar un libro. -->
+  @if (currentView() === 'edit') {
+    <h2>Modificar libro</h2>
+
+    <div class="action-buttons">
+      <button type="button" (click)="goToMain()">
+        Volver al menú principal
+      </button>
+
+      <button type="button" (click)="goToBooksMenu()">
+        Volver a Libros
+      </button>
+
+      <button type="button" (click)="cancelEdit()">
+        Limpiar resultados
+      </button>
+    </div>
+
+    <label>ID del libro</label>
+    <input
+      type="number"
+      name="editBookId"
+      [(ngModel)]="editBookId"
+      min="1"
+      step="1"
+      placeholder="Introduce el ID"
+    >
+
+    <button
+      type="button"
+      (click)="searchBookToEdit()"
+      [disabled]="!canManageBooks()"
+    >
+      Buscar libro
+    </button>
+
+    @if (editInvalidId()) {
+      <p class="validation-message">
+        Introduce un ID entero mayor que cero.
+      </p>
+    }
+
+    @if (editErrorMessage()) {
+      <p class="error-message">
+        {{ editErrorMessage() }}
+      </p>
+    }
+
+    @if (editingBook(); as book) {
+      <div class="edit-book-form">
+        <h3>Modificando: {{ book.title }}</h3>
+        <p>ID: {{ book.id }}</p>
+        <p>Copias disponibles: {{ book.availableCopies }}</p>
+
+        <form
+          #editForm="ngForm"
+          (ngSubmit)="updateBook()"
+          ngNativeValidate
+        >
+          <label>Título</label>
+          <input
+            type="text"
+            name="editTitle"
+            [(ngModel)]="editBookData.title"
+            required
+            maxlength="200"
+            pattern=".*\S.*"
+          >
+
+          <label>ISBN</label>
+          <input
+            type="text"
+            name="editIsbn"
+            [(ngModel)]="editBookData.isbn"
+            required
+            minlength="13"
+            maxlength="13"
+            pattern="[0-9]{13}"
+          >
+
+          <label>Fecha de publicación</label>
+          <input
+            type="date"
+            name="editPublicationDate"
+            [(ngModel)]="editBookData.publicationDate"
+            required
+            min="1450-01-01"
+            [max]="maxPublicationDate"
+          >
+
+          <label>Idioma</label>
+          <select
+            name="editLanguage"
+            [(ngModel)]="editBookData.language"
+            required
+          >
+            <option value="">Selecciona un idioma</option>
+            <option value="ENGLISH">Inglés</option>
+            <option value="SPANISH">Español</option>
+            <option value="FRENCH">Francés</option>
+          </select>
+
+          <label>Número de páginas</label>
+          <input
+            type="number"
+            name="editPages"
+            [(ngModel)]="editBookData.pages"
+            min="1"
+            max="2147483647"
+            step="1"
+            required
+          >
+
+          <label>Total de copias</label>
+          <input
+            type="number"
+            name="editTotalCopies"
+            [(ngModel)]="editBookData.totalCopies"
+            min="0"
+            max="2147483647"
+            step="1"
+            required
+          >
+
+          <button
+            type="submit"
+            [disabled]="editForm.invalid || !canManageBooks()"
+          >
+            Guardar cambios
+          </button>
+        </form>
+      </div>
+    }
+
+    @if (editSuccessMessage()) {
+      <p>{{ editSuccessMessage() }}</p>
+    }
+  }
+
+</div>

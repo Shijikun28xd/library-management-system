@@ -1,0 +1,49 @@
+
+/* =========================================
+   ESTRUCTURA GENERAL DE LA APLICACIÓN
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg-main);
+  overflow: clip;
+}
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  height: 100vh;
+
+  padding: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background: var(--bg-main);
+  box-sizing: border-box;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .main-content {
+    min-width: 0;
+  }
+
+}

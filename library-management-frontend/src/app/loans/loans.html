@@ -1,0 +1,235 @@
+
+<h2>{{ isStaff() ? 'Gestión de préstamos' : 'Mis préstamos' }}</h2>
+
+<!-- Regresar al menú principal. -->
+<button type="button" (click)="goToMain()">
+  Volver al menú principal
+</button>
+
+<!-- Formulario para registrar un préstamo. -->
+<section class="search-container">
+  <h3>Registrar préstamo</h3>
+
+  <div>
+    <label for="newBookId">ID del libro:</label>
+    <input
+      id="newBookId"
+      type="number"
+      min="1"
+      [(ngModel)]="bookIdInput"
+      placeholder="Ej. 12">
+  </div>
+
+  <!-- El personal puede seleccionar el usuario destinatario. -->
+  <div>
+    <label for="newUserId">ID del usuario destinatario:</label>
+    <input
+      id="newUserId"
+      type="number"
+      min="1"
+      [(ngModel)]="userIdLoanInput"
+      placeholder="Ej. 4"
+      [disabled]="!isStaff()">
+
+    @if (isUser()) {
+      <small>Esta opción está disponible para EMPLOYEE y administradores.</small>
+    }
+  </div>
+
+  <button
+    type="button"
+    (click)="createLoan()"
+    [disabled]="creatingLoan()">
+    {{ creatingLoan() ? 'Registrando...' : 'Registrar préstamo' }}
+  </button>
+
+  @if (createSuccessMessage()) {
+    <p>{{ createSuccessMessage() }}</p>
+  }
+
+  @if (createErrorMessage()) {
+    <p class="error-message">{{ createErrorMessage() }}</p>
+  }
+</section>
+
+<!-- Búsqueda administrativa: visible para todos, habilitada para personal. -->
+<section class="search-container">
+
+  <h3>Buscar préstamos</h3>
+
+  <div>
+    <label for="userId">ID del usuario:</label>
+    <input
+      id="userId"
+      type="number"
+      min="1"
+      [(ngModel)]="userIdInput"
+      placeholder="Ej. 4"
+      [disabled]="!canSearchAllLoans()">
+  </div>
+
+  <div>
+    <label for="bookId">ID del libro:</label>
+    <input
+      id="bookId"
+      type="number"
+      min="1"
+      [(ngModel)]="bookIdFilterInput"
+      placeholder="Ej. 12"
+      [disabled]="!canSearchAllLoans()">
+  </div>
+
+  <div>
+    <label for="from">Desde:</label>
+    <input
+      id="from"
+      type="date"
+      [(ngModel)]="fromInput"
+      [disabled]="!canSearchAllLoans()">
+  </div>
+
+  <div>
+    <label for="to">Hasta:</label>
+    <input
+      id="to"
+      type="date"
+      [(ngModel)]="toInput"
+      [disabled]="!canSearchAllLoans()">
+  </div>
+
+  <button
+    type="button"
+    (click)="searchLoans()"
+    [disabled]="!canSearchAllLoans() || loading()">
+    Buscar
+  </button>
+
+  <button
+    type="button"
+    (click)="consultarTodos()"
+    [disabled]="!canSearchAllLoans() || loading()">
+    Consultar todos
+  </button>
+
+  <button
+    type="button"
+    (click)="clearFilters()"
+    [disabled]="loading()">
+    Limpiar
+  </button>
+
+  @if (isUser()) {
+    <p>La búsqueda general está disponible para EMPLOYEE y administradores.</p>
+  }
+
+</section>
+
+<!-- Mensajes de devolución. -->
+@if (returnSuccessMessage()) {
+  <p>{{ returnSuccessMessage() }}</p>
+}
+
+@if (returnErrorMessage()) {
+  <p class="error-message">{{ returnErrorMessage() }}</p>
+}
+
+<!-- Estados de carga y consulta. -->
+@if (loading()) {
+  <p>Cargando préstamos...</p>
+} @else if (errorMessage()) {
+  <p class="error-message">{{ errorMessage() }}</p>
+} @else if (noResultsMessage()) {
+  <p>{{ noResultsMessage() }}</p>
+} @else if (loans().length === 0) {
+  <p>
+    {{ isStaff()
+      ? 'Utiliza los filtros o pulsa Consultar todos.'
+      : 'No tienes préstamos registrados.' }}
+  </p>
+} @else {
+
+  <!-- Resultados de la consulta. -->
+  <table>
+    <thead>
+      <tr>
+        <th>Préstamo</th>
+        <th>ID del libro</th>
+        <th>Usuario</th>
+        <th>Fecha del préstamo</th>
+        <th>Fecha límite</th>
+        <th>Fecha de devolución</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (loan of loans(); track loan.loanId) {
+        <tr>
+          <td>{{ loan.loanId }}</td>
+          <td>{{ loan.bookId }}</td>
+          <td>{{ loan.userEmail }}</td>
+          <td>{{ loan.loanDate }}</td>
+          <td>{{ loan.dueDate }}</td>
+          <td>{{ loan.returnDate ?? 'Pendiente' }}</td>
+
+          <td>
+            @if (loan.returnDate === null) {
+              Activo
+            } @else {
+              Devuelto
+            }
+          </td>
+
+          <td>
+            <button
+              type="button"
+              (click)="returnLoan(loan)"
+              [disabled]="!canReturnLoan(loan) || returningLoanId() !== null">
+              {{ returningLoanId() === loan.loanId
+                ? 'Procesando...'
+                : 'Registrar devolución' }}
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+
+<!-- Paginación administrativa: siempre visible. -->
+<section class="pagination">
+
+  <p>Total de préstamos: {{ totalElements() }}</p>
+
+  <label for="pageSize">Préstamos por página:</label>
+
+  <select
+    id="pageSize"
+    [value]="pageSize()"
+    (change)="changePageSize(+$any($event.target).value)"
+    [disabled]="!canSearchAllLoans()">
+    <option value="5">5</option>
+    <option value="10">10</option>
+    <option value="20">20</option>
+  </select>
+
+  <button
+    type="button"
+    (click)="previousPage()"
+    [disabled]="!canSearchAllLoans() || currentPage() === 0 || loading()">
+    Anterior
+  </button>
+
+  <span>
+    Página {{ currentPage() + 1 }} de {{ totalPages() }}
+  </span>
+
+  <button
+    type="button"
+    (click)="nextPage()"
+    [disabled]="!canSearchAllLoans() || currentPage() + 1 >= totalPages() || loading()">
+    Siguiente
+  </button>
+
+</section>

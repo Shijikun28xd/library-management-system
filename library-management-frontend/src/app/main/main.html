@@ -1,0 +1,84 @@
+
+<div class="dashboard">
+
+  <!-- Encabezado del panel -->
+  <header class="dashboard-header">
+    <div>
+      <span class="dashboard-eyebrow">LIBRARY MANAGEMENT SYSTEM</span>
+      <h1>Panel principal</h1>
+      <p class="dashboard-description">
+        Centro de gestión y administración de la biblioteca.
+      </p>
+    </div>
+  </header>
+
+  <!-- Información del usuario -->
+  @if (currentUser(); as user) {
+
+    <section class="welcome-card">
+
+      <div class="welcome-content">
+
+        <span class="welcome-label">SESIÓN ACTIVA</span>
+
+        <h2>¡Bienvenido!</h2>
+
+        <p>
+          Nos alegra tenerte aquí. Desde este panel puedes acceder
+          a las diferentes herramientas de gestión de la biblioteca.
+        </p>
+
+      </div>
+
+      <div class="user-information">
+
+        <div class="user-avatar" aria-hidden="true">
+          {{ user.email.charAt(0).toUpperCase() }}
+        </div>
+
+        <div class="user-details">
+          <span class="user-information-label">
+            USUARIO CONECTADO
+          </span>
+
+          <strong>{{ user.email }}</strong>
+
+          <span class="user-role">
+            {{ user.role }}
+          </span>
+        </div>
+
+      </div>
+
+    </section>
+
+  } @else {
+
+    <section class="welcome-card">
+      <div class="welcome-content">
+        <h2>Bienvenido</h2>
+        <p>No hay información del usuario disponible.</p>
+      </div>
+    </section>
+
+  }
+
+  <!-- Orientación de navegación -->
+  <section class="dashboard-guidance">
+
+    <div class="guidance-icon" aria-hidden="true">
+      <span>i</span>
+    </div>
+
+    <div class="guidance-content">
+      <h2>¿Por dónde comenzamos?</h2>
+
+      <p>
+        Selecciona una sección desde el menú lateral para comenzar
+        a gestionar los libros, préstamos y usuarios de la biblioteca.
+      </p>
+    </div>
+
+  </section>
+
+</div>

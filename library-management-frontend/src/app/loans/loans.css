@@ -1,0 +1,674 @@
+
+/* =========================================
+   LOANS - CONTENEDOR GENERAL
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-family);
+}
+
+.search-container {
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  margin: 25px auto;
+  padding: 30px 35px;
+  box-sizing: border-box;
+
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  color: var(--text-dark);
+}
+
+/* =========================================
+   TÍTULOS Y ENCABEZADOS
+========================================= */
+
+:host > h2 {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 20px;
+  padding: 36px 40px 17px;
+  box-sizing: border-box;
+
+  color: #ffffff;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-bold);
+  letter-spacing: -0.5px;
+  line-height: 1.3;
+}
+
+.search-container h3 {
+  margin: 0 0 22px;
+  padding-bottom: 14px;
+
+  color: var(--text-dark);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-semibold);
+
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* =========================================
+   BOTÓN VOLVER AL MENÚ PRINCIPAL
+========================================= */
+
+:host > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: var(--button-height);
+  padding: 0 18px;
+  margin: 0 0 5px 40px;
+
+  background: #ffffff;
+  color: var(--text-dark);
+
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-medium);
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+:host > button:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-input);
+}
+
+/* =========================================
+   BOTONES GENERALES
+========================================= */
+
+.search-container button,
+.pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: var(--button-height);
+  padding: 0 18px;
+  margin: 5px 5px 5px 0;
+
+  background: var(--color-primary);
+  color: #ffffff;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-medium);
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.search-container button:hover:not(:disabled),
+.pagination button:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-container button:active:not(:disabled),
+.pagination button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.search-container button:disabled,
+.pagination button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.search-container button:focus-visible,
+.pagination button:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.25);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   FORMULARIOS Y CAMPOS
+========================================= */
+
+.search-container > div {
+  width: 100%;
+  max-width: 700px;
+  margin-bottom: 16px;
+}
+
+.search-container label {
+  display: block;
+  margin: 0 0 7px;
+
+  color: var(--text-dark);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+}
+
+.search-container input,
+.search-container select,
+.pagination select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: 0 14px;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  color: var(--text-dark);
+
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-medium);
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+
+  outline: none;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.search-container input::placeholder {
+  color: #94a3b8;
+}
+
+.search-container input:focus,
+.search-container select:focus,
+.pagination select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.search-container input:disabled,
+.search-container select:disabled {
+  background: var(--surface-hover);
+  cursor: not-allowed;
+}
+
+/* =========================================
+   BOTONES DE BÚSQUEDA
+========================================= */
+
+.search-container button + button {
+  margin-left: 5px;
+}
+
+/* =========================================
+   MENSAJES
+========================================= */
+
+.search-container p,
+:host > p {
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.error-message {
+  width: 100%;
+  padding: 13px 16px;
+  margin: 15px 0;
+  box-sizing: border-box;
+
+  background: var(--color-danger-light);
+  color: #991b1b;
+
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-medium);
+}
+
+.validation-message {
+  width: 100%;
+  padding: 13px 16px;
+  margin: 15px 0;
+  box-sizing: border-box;
+
+  background: var(--color-warning-light);
+  color: #92400e;
+
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-medium);
+}
+
+/* =========================================
+   TARJETAS DE PRÉSTAMOS
+========================================= */
+
+.loan-card {
+  width: 100%;
+  padding: 24px;
+  margin: 18px 0;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-large);
+
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+}
+
+.loan-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.loan-card h3 {
+  margin: 0 0 17px;
+  padding-bottom: 13px;
+
+  color: var(--text-dark);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-bold);
+
+  border-bottom: 1px solid var(--border-light);
+}
+
+.loan-card p {
+  margin: 10px 0;
+  color: var(--text-dark-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+/* =========================================
+   TABLA DE PRÉSTAMOS
+========================================= */
+
+.search-container table {
+  width: 100%;
+  min-width: 850px;
+  margin: 20px 0;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-large);
+
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-container th,
+.search-container td {
+  padding: 15px 12px;
+  text-align: center;
+  vertical-align: middle;
+
+  border-bottom: 1px solid var(--border-light);
+
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.search-container th {
+  background: #1e293b;
+  color: #ffffff;
+  font-weight: var(--font-semibold);
+  white-space: nowrap;
+}
+
+.search-container td {
+  background: #ffffff;
+  color: var(--text-dark-secondary);
+}
+
+.search-container tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.search-container tbody tr:hover td {
+  background: #f1f5f9;
+}
+
+/* =========================================
+   ESTADO DE LOS PRÉSTAMOS
+========================================= */
+
+.search-container td button {
+  min-width: 145px;
+  padding: 9px 12px;
+  margin: 0;
+
+  background: var(--color-danger-light);
+  color: #b91c1c;
+
+  border: 1px solid #fecaca;
+}
+
+.search-container td button:hover:not(:disabled) {
+  background: var(--color-danger);
+  color: #ffffff;
+  border-color: var(--color-danger);
+}
+
+.search-container td span {
+  color: var(--text-dark-secondary);
+  font-size: var(--font-size-xs);
+}
+
+/* =========================================
+   PAGINACIÓN
+========================================= */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  width: 100%;
+  margin: 25px 0 5px;
+  padding: 20px;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-large);
+}
+
+.pagination p {
+  margin: 0;
+  color: var(--text-dark-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.pagination label {
+  color: var(--text-dark);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+}
+
+.pagination select {
+  width: auto;
+  min-width: 85px;
+  margin: 0;
+}
+
+.pagination button {
+  margin: 0;
+}
+
+.pagination span {
+  color: var(--text-dark);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-medium);
+}
+
+/* =========================================
+   TABLA RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .search-container {
+    padding: 25px;
+  }
+
+  .search-container table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+  :host > h2 {
+    padding: 28px 25px 15px;
+    font-size: var(--font-size-xl);
+  }
+
+  :host > button {
+    margin-left: 25px;
+  }
+
+  .search-container {
+    margin: 20px auto;
+    padding: 22px;
+  }
+
+  .search-container > div {
+    max-width: none;
+  }
+
+  .pagination {
+    gap: 10px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MÓVILES
+========================================= */
+
+@media (max-width: 600px) {
+  :host > h2 {
+    padding: 24px 16px 14px;
+    margin-bottom: 15px;
+    font-size: var(--font-size-xl);
+  }
+
+  :host > button {
+    width: calc(100% - 32px);
+    margin: 0 16px 5px;
+  }
+
+  .search-container {
+    width: calc(100% - 24px);
+    margin: 15px auto;
+    padding: 20px 16px;
+    border-radius: var(--radius-large);
+  }
+
+  .search-container h3 {
+    font-size: var(--font-size-md);
+  }
+
+  .search-container button {
+    width: 100%;
+    margin: 7px 0;
+  }
+
+  .search-container button + button {
+    margin-left: 0;
+  }
+
+  .search-container input,
+  .search-container select {
+    width: 100%;
+  }
+
+  .search-container table {
+    min-width: 850px;
+  }
+
+  .pagination {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+
+  .pagination p,
+  .pagination span {
+    text-align: center;
+  }
+
+  .pagination select {
+    width: 100%;
+  }
+
+  .pagination button {
+    width: 100%;
+  }
+
+  /* =========================================
+   AJUSTES PARA LA NUEVA ESTRUCTURA HTML
+========================================= */
+
+/* Tabla ubicada directamente en el componente. */
+:host > table {
+  display: block;
+  width: calc(100% - 80px);
+  max-width: 1200px;
+  min-width: 0;
+  margin: 25px auto;
+  overflow-x: auto;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-large);
+
+  box-shadow: var(--shadow-sm);
+}
+
+:host > table th,
+:host > table td {
+  padding: 15px 12px;
+  text-align: center;
+  vertical-align: middle;
+
+  border-bottom: 1px solid var(--border-light);
+
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+:host > table th {
+  background: #1e293b;
+  color: #ffffff;
+  font-weight: var(--font-semibold);
+  white-space: nowrap;
+}
+
+:host > table td {
+  background: #ffffff;
+  color: var(--text-dark-secondary);
+}
+
+:host > table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+:host > table tbody tr:hover td {
+  background: #f1f5f9;
+}
+
+/* Botón de devolución. */
+:host > table td button {
+  min-width: 145px;
+  min-height: var(--button-height);
+  padding: 9px 12px;
+
+  background: var(--color-danger-light);
+  color: #b91c1c;
+
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-medium);
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+:host > table td button:hover:not(:disabled) {
+  background: var(--color-danger);
+  color: #ffffff;
+  border-color: var(--color-danger);
+}
+
+:host > table td button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Texto informativo debajo de los campos. */
+.search-container small {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-dark-secondary);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+}
+
+/* Mensajes que aparecen directamente en el componente. */
+:host > p {
+  width: calc(100% - 80px);
+  max-width: 1200px;
+  margin: 15px auto;
+  color: var(--text-dark-secondary);
+}
+
+/* Mensajes de error fuera de los formularios. */
+:host > .error-message {
+  padding: 13px 16px;
+  box-sizing: border-box;
+
+  background: var(--color-danger-light);
+  color: #991b1b;
+
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-medium);
+}
+
+/* Controles deshabilitados de forma consistente. */
+.search-container input:disabled,
+.search-container select:disabled,
+.pagination select:disabled {
+  opacity: 0.65;
+  background: var(--surface-hover);
+  color: var(--text-dark-secondary);
+  cursor: not-allowed;
+}
+
+/* Ajustes para dispositivos móviles. */
+@media (max-width: 768px) {
+  :host > table {
+    width: calc(100% - 50px);
+  }
+
+  :host > p {
+    width: calc(100% - 50px);
+  }
+}
+
+@media (max-width: 600px) {
+  :host > table {
+    width: calc(100% - 24px);
+    margin: 15px auto;
+  }
+
+  :host > p {
+    width: calc(100% - 32px);
+  }
+ }
+}
