@@ -28,9 +28,19 @@ The project uses a combination of manual functional testing and API testing.
 | API testing | Verify REST endpoints, requests, responses and permissions | Postman |
 | Database validation | Verify stored data and relationships | PostgreSQL / SQL |
 | Integration testing | Verify communication between frontend and backend | Angular + Spring Boot |
-| Automated testing | Execute repeatable tests through code | To be implemented |
+| Automated backend testing | Verify service rules and book filters through code | JUnit, Mockito, Spring Boot Test and H2 |
 
-**Current testing status:** The available backend source archive does not contain automated test classes. Therefore, automated test coverage is not documented as an existing project feature.
+**Current testing status:** The backend contains 70 automated tests in five classes:
+
+| Test class | Tests | Scope |
+|---|---:|---|
+| `UserServiceTest` | 29 | User rules and role restrictions (unit tests with Mockito) |
+| `LoanServiceTest` | 22 | Loan and return rules (unit tests with Mockito) |
+| `BookServiceTest` | 12 | Book rules (unit tests with Mockito) |
+| `BookSpecificationTest` | 6 | Book search filters (`@DataJpaTest`) |
+| `LibraryManagementSystemApplicationTests` | 1 | Application context startup |
+
+REST controllers and the JWT filter do not have automated tests yet. Frontend specifications mainly verify that components and services can be created.
 
 ### 3. Test Environment
 
@@ -161,7 +171,7 @@ Do not mark a test as passed until its expected result has been verified.
 
 The following improvements can be considered for future versions:
 
-- Add automated backend unit tests with JUnit and Mockito.
+- Add automated tests for REST controllers and JWT authentication.
 - Add Spring Boot integration tests.
 - Add repository tests for database queries.
 - Add Angular component and service tests.
@@ -198,9 +208,19 @@ El proyecto utiliza una combinación de pruebas funcionales manuales y pruebas d
 | Pruebas de API | Verificar endpoints REST, solicitudes, respuestas y permisos | Postman |
 | Validación de base de datos | Verificar datos almacenados y relaciones | PostgreSQL / SQL |
 | Pruebas de integración | Verificar la comunicación entre frontend y backend | Angular + Spring Boot |
-| Pruebas automatizadas | Ejecutar pruebas repetibles mediante código | Por implementar |
+| Pruebas automatizadas del backend | Verificar reglas de servicio y filtros de libros mediante código | JUnit, Mockito, Spring Boot Test y H2 |
 
-**Estado actual de las pruebas:** El archivo fuente de backend disponible no contiene clases de pruebas automatizadas. Por lo tanto, no se documenta cobertura automatizada como una funcionalidad existente del proyecto.
+**Estado actual de las pruebas:** El backend contiene 70 pruebas automatizadas en cinco clases:
+
+| Clase de prueba | Pruebas | Alcance |
+|---|---:|---|
+| `UserServiceTest` | 29 | Reglas de usuarios y restricciones por rol (unitarias con Mockito) |
+| `LoanServiceTest` | 22 | Reglas de préstamos y devoluciones (unitarias con Mockito) |
+| `BookServiceTest` | 12 | Reglas de libros (unitarias con Mockito) |
+| `BookSpecificationTest` | 6 | Filtros de búsqueda de libros (`@DataJpaTest`) |
+| `LibraryManagementSystemApplicationTests` | 1 | Arranque del contexto de la aplicación |
+
+Los controladores REST y el filtro JWT todavía no tienen pruebas automatizadas. Las especificaciones del frontend verifican principalmente que los componentes y servicios se puedan crear.
 
 ### 3. Entorno de pruebas
 
@@ -331,7 +351,7 @@ No marques una prueba como aprobada hasta verificar su resultado esperado.
 
 Las siguientes mejoras pueden considerarse para versiones posteriores:
 
-- Incorporar pruebas unitarias del backend con JUnit y Mockito.
+- Incorporar pruebas automatizadas de los controladores REST y la autenticación JWT.
 - Incorporar pruebas de integración con Spring Boot.
 - Incorporar pruebas de repositorios para las consultas a la base de datos.
 - Incorporar pruebas de componentes y servicios Angular.

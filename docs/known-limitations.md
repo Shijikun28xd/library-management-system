@@ -21,15 +21,12 @@ This document distinguishes confirmed limitations from potential enhancements. I
 
 ### 2.1 Automated Backend Test Coverage
 
-The available backend source archive does not contain automated test classes.
+The backend contains 70 automated tests that cover the service layer, the book search filters, and the application startup.
 
-Consequently, automated backend test coverage cannot be established from the supplied source files.
-
-Manual verification and API testing have been used during development, but these do not replace a comprehensive automated test suite.
+REST controllers, the JWT filter, and the loan search filters do not have dedicated automated tests yet. They have been verified manually and through API testing.
 
 **Potential improvement:**
-- Introduce unit tests for service-layer business rules.
-- Add repository and integration tests.
+- Add tests for REST controllers and loan search filters.
 - Test authentication and role-based authorization.
 - Automate API tests for critical operations.
 
@@ -135,15 +132,12 @@ Este documento diferencia las limitaciones confirmadas de las posibles mejoras. 
 
 ### 2.1 Cobertura de pruebas automatizadas del backend
 
-El archivo fuente disponible del backend no contiene clases de pruebas automatizadas.
+El backend contiene 70 pruebas automatizadas que cubren la capa de servicios, los filtros de búsqueda de libros y el arranque de la aplicación.
 
-Por lo tanto, no es posible establecer una cobertura de pruebas automatizadas del backend a partir de los archivos suministrados.
-
-Durante el desarrollo se han utilizado verificaciones manuales y pruebas de API, pero estas no sustituyen una suite completa de pruebas automatizadas.
+Los controladores REST, el filtro JWT y los filtros de búsqueda de préstamos todavía no tienen pruebas automatizadas propias. Se han verificado manualmente y mediante pruebas de API.
 
 **Mejoras potenciales:**
-- Incorporar pruebas unitarias para las reglas de negocio de los servicios.
-- Agregar pruebas de repositorios e integración.
+- Agregar pruebas de los controladores REST y de los filtros de búsqueda de préstamos.
 - Probar la autenticación y la autorización basada en roles.
 - Automatizar pruebas de API para las operaciones críticas.
 
